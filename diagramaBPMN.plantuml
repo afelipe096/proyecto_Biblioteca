@@ -1,0 +1,182 @@
+@startuml
+!define BPMN_START_EVENT circle
+!define BPMN_END_EVENT circle
+
+title Proceso de Préstamo y Devolución de Libros
+
+|Estudiante|
+start
+:Solicita préstamo de libro;
+
+|Bibliotecario|
+:Recibe solicitud;
+:Verifica identidad estudiante;
+
+if (¿Estudiante registrado?) then (sí)
+    :Consulta datos del estudiante;
+
+    if (¿Tiene multas pendientes?) then (sí)
+        :Informa sobre multas;
+        |Estudiante|
+        :Debe pagar multas;
+        stop
+    else (no)
+        |Bibliotecario|
+        if (¿Tiene 3+ préstamos activos?) then (sí)
+            :Informa límite alcanzado;
+            |Estudiante|
+            :No puede realizar préstamo;
+            stop
+        else (no)
+            |Bibliotecario|
+            :Busca libro en sistema;
+
+            if (¿Libro disponible?) then (sí)
+                :Registra préstamo en sistema;
+                note right
+                    **Datos registrados:**
+                    - ID Estudiante
+                    - ISBN Libro
+                    - Fecha préstamo
+                    - Fecha límite (7 días)
+                end note
+
+                :Actualiza cantidad disponible;
+                :Entrega libro al estudiante;
+
+                |Sistema|
+                :Envía correo de confirmación;
+                :Programa recordatorio (día 5);
+
+                |Estudiante|
+                :Recibe libro;
+
+                ' ===== PROCESO DE DEVOLUCIÓN =====
+                partition "Proceso de Devolución" {
+                    :Usa el libro durante 7 días;
+
+                    if (¿Devuelve a tiempo?) then (sí)
+                        |Bibliotecario|
+                        :Recibe libro devuelto;
+                        :Inspecciona estado físico;
+
+                        if (¿Libro en buen estado?) then (sí)
+                            :Registra devolución en sistema;
+                            :Actualiza cantidad disponible;
+
+                            |Sistema|
+                            :Verifica reservas pendientes;
+
+                            if (¿Hay reservas?) then (sí)
+                                :Notifica a siguiente estudiante;
+                                :Marca libro como reservado;
+                            else (no)
+                                :Marca libro como disponible;
+                            endif
+
+                            |Estudiante|
+                            :Recibe confirmación de devolución;
+                            stop
+
+                        else (no - dañado)
+                            |Bibliotecario|
+                            :Reporta libro dañado;
+                            :Calcula costo reposición;
+                            :Genera multa por daño;
+
+                            |Sistema|
+                            :Bloquea estudiante;
+                            :Envía notificación de multa;
+
+                            |Estudiante|
+                            :Debe pagar multa por daño;
+                            stop
+                        endif
+
+                    else (no - con retraso)
+                        |Sistema|
+                        :Calcula días de retraso;
+                        :Calcula multa ($2.000/día);
+                        note right
+                            **Cálculo automático:**
+                            Multa = días_retraso × $2.000
+                        end note
+
+                        |Bibliotecario|
+                        :Recibe libro con retraso;
+                        :Inspecciona estado físico;
+                        :Registra devolución;
+                        :Genera multa en sistema;
+                        :Actualiza cantidad disponible;
+
+                        |Sistema|
+                        :Bloquea nuevos préstamos;
+                        :Envía notificación de multa;
+
+                        |Estudiante|
+                        :Recibe aviso de multa;
+                        :Debe pagar antes de nuevo préstamo;
+                        stop
+                    endif
+                }
+
+            else (no - no disponible)
+                |Bibliotecario|
+                :Ofrece reservar libro;
+
+                |Estudiante|
+                if (¿Desea reservar?) then (sí)
+                    |Bibliotecario|
+                    :Registra reserva (48h);
+                    :Agrega a lista de espera;
+
+                    |Sistema|
+                    :Envía confirmación de reserva;
+                    :Notificará cuando esté disponible;
+
+                    |Estudiante|
+                    stop
+                else (no)
+                    :Busca otro libro;
+                    stop
+                endif
+            endif
+        endif
+    endif
+else (no)
+    :Solicita registro del estudiante;
+    stop
+endif
+
+' ===== PROCESO DE RENOVACIÓN =====
+partition "Proceso de Renovación (Opcional)" {
+    |Estudiante|
+    :Solicita renovación antes del vencimiento;
+
+    |Sistema|
+    :Verifica condiciones de renovación;
+
+    if (¿Ya renovado anteriormente?) then (sí)
+        :Rechaza renovación;
+        |Estudiante|
+        :Debe devolver el libro;
+        stop
+    else (no)
+        if (¿Hay reservas pendientes?) then (sí)
+            :Rechaza renovación;
+            |Estudiante|
+            :Debe devolver el libro;
+            stop
+        else (no)
+            :Extiende fecha límite (+7 días);
+            :Marca como renovado;
+            :Envía confirmación;
+
+            |Estudiante|
+            :Continúa usando el libro;
+            stop
+        endif
+    endif
+}
+
+@enduml

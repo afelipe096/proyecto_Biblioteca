@@ -1,0 +1,63 @@
+@import url('Dashboard.css');
+
+/* Lista de préstamos: compactar y mejorar legibilidad */
+.prestamos-list {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.prestamo-item {
+	padding: 16px;
+	align-items: center;
+	background: var(--color-white);
+	border-radius: 10px;
+	box-shadow: var(--shadow-sm);
+}
+
+.book-cover {
+	width: 72px;
+	height: 96px;
+	border-radius: 6px;
+	object-fit: cover;
+	box-shadow: var(--shadow-sm);
+}
+
+/* Info y meta */
+.prestamo-info h3 {
+	font-size: 16px;
+	margin-bottom: 6px;
+}
+
+.prestamo-meta {
+	font-size: 13px;
+	color: var(--color-gray);
+}
+
+/* Acciones */
+.prestamo-actions {
+	display: flex;
+	gap: 8px;
+}
+
+.btn-secondary {
+	padding: 8px 14px;
+}
+
+.btn-outline {
+	padding: 8px 14px;
+	border-width: 2px;
+}
+
+/* responsive: apilar acciones en pantallas pequeñas */
+@media (max-width: 520px) {
+	.prestamo-item {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.prestamo-actions {
+		width: 100%;
+		margin-top: 10px;
+	}
+	.prestamo-actions button { flex: 1; }
+}

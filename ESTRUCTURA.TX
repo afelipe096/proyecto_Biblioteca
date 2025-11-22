@@ -1,0 +1,75 @@
+proyecto-biblioteca-umb/
+│
+├── index.php                          # Punto de entrada principal
+├── config/
+│   ├── database.php                   # Configuración de BD
+│   └── config.php                     # Configuraciones generales
+│
+├── models/                            # CAPA MODELO
+│   ├── Usuario.php
+│   ├── Libro.php
+│   ├── Prestamo.php
+│   ├── Reserva.php
+│   └── Multa.php
+│
+├── controllers/                       # CAPA CONTROLADOR
+│   ├── UsuarioController.php
+│   ├── LibroController.php
+│   ├── PrestamoController.php
+│   ├── ReservaController.php
+│   └── ReporteController.php
+│
+├── views/                            # CAPA VISTA
+│   ├── layouts/
+│   │   ├── header.php
+│   │   ├── footer.php
+│   │   └── sidebar.php
+│   │
+│   ├── auth/
+│   │   ├── login.php
+│   │   ├── registro.php
+│   │   └── recuperar-password.php
+│   │
+│   ├── estudiante/
+│   │   ├── dashboard.php
+│   │   ├── catalogo.php
+│   │   ├── mis-prestamos.php
+│   │   ├── reservas.php
+│   │   └── historial.php
+│   │
+│   ├── bibliotecario/
+│   │   ├── dashboard.php
+│   │   ├── gestionar-prestamos.php
+│   │   ├── gestionar-devoluciones.php
+│   │   ├── gestionar-multas.php
+│   │   └── reportes.php
+│   │
+│   └── admin/
+│       ├── dashboard.php
+│       ├── gestionar-usuarios.php
+│       ├── gestionar-libros.php
+│       └── configuracion.php
+│
+├── public/                           # ARCHIVOS PÚBLICOS
+│   ├── css/
+│   │   ├── style.css                # Estilos globales
+│   │   ├── dashboard.css            # Estilos del dashboard
+│   │   ├── auth.css                 # Estilos de login/registro
+│   │   └── responsive.css           # Responsive design
+│   │
+│   ├── js/
+│   │   ├── main.js                  # JavaScript principal
+│   │   ├── validaciones.js          # Validaciones de formularios
+│   │   └── notificaciones.js        # Sistema de notificaciones
+│   │
+│   └── images/
+│       ├── logo.png
+│       └── icons/
+│
+├── helpers/                          # FUNCIONES AUXILIARES
+│   ├── Validator.php
+│   ├── Session.php
+│   └── Email.php
+│
+└── database/
+    └── biblioteca_umb.sql            # Script de la base de datos

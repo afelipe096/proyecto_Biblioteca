@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial - Biblioteca UMB</title>
+    <link rel="stylesheet" href="css/Dashboard.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="css/Escudo_Universidad_Manuela_Beltrán.png" alt="Logo UMB" class="sidebar-logo">
+            <h3>Biblioteca UMB</h3>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon"></span>
+                <span class="nav-text">Inicio</span>
+            </a>
+            <a href="catalogo.html" class="nav-item">
+                <span class="nav-icon"></span>
+                <span class="nav-text">Catálogo</span>
+            </a>
+            <a href="mis-prestamos.html" class="nav-item">
+                <span class="nav-icon"></span>
+                <span class="nav-text">Mis Préstamos</span>
+            </a>
+            <a href="reservas.html" class="nav-item">
+                <span class="nav-icon"></span>
+                <span class="nav-text">Reservas</span>
+            </a>
+            <a href="historial.html" class="nav-item active">
+                <span class="nav-icon"></span>
+                <span class="nav-text">Historial</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">JS</div>
+                <div class="user-details">
+                    <p class="user-name">Juan Silva</p>
+                    <p class="user-role">Estudiante</p>
+                </div>
+            </div>
+            <a href="#" class="btn-logout">
+                <span></span> Salir
+            </a>
+        </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                <h1>Historial</h1>
+            </div>
+            <div class="header-right">
+                <div class="search-bar">
+                    <input type="search" placeholder="Buscar en historial...">
+                    <button></button>
+                </div>
+                <button class="notification-btn"><span class="notification-badge">0</span></button>
+            </div>
+        </header>
+
+        <!-- Contenido del Dashboard -->
+        <div class="dashboard-content">
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>Historial de Préstamos</h2>
+                    <a href="#" class="view-all">Exportar →</a>
+                </div>
+
+                <div class="section-card">
+                    <table style="width:100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="text-align:left; border-bottom:1px solid #e0e0e0;">
+                                <th style="padding:10px;">Título</th>
+                                <th style="padding:10px;">Autor</th>
+                                <th style="padding:10px;">Fecha préstamo</th>
+                                <th style="padding:10px;">Fecha devolución</th>
+                                <th style="padding:10px;">Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding:12px;">La Odisea</td>
+                                <td style="padding:12px;">Homero</td>
+                                <td style="padding:12px;">01 Oct 2025</td>
+                                <td style="padding:12px;">08 Oct 2025</td>
+                                <td style="padding:12px;">Devuelto</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:12px;">Rayuela</td>
+                                <td style="padding:12px;">Julio Cortázar</td>
+                                <td style="padding:12px;">12 Sep 2025</td>
+                                <td style="padding:12px;">19 Sep 2025</td>
+                                <td style="padding:12px;">Devuelto</td>
+                            </tr>
+                            <!-- ...más filas según datos reales... -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('active');
+        }
+        document.addEventListener('click', function(e) {
+            const sidebar = document.querySelector('.sidebar');
+            const menuToggle = document.querySelector('.menu-toggle');
+            if (window.innerWidth <= 768 && !sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+                sidebar.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+@import url('Dashboard.css');
+
+/* Card contenedor */
+.section-card table {
+	width: 100%;
+	border-collapse: collapse;
+	background: var(--color-white);
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: var(--shadow-sm);
+}
+
+/* Encabezados */
+.section-card th {
+	text-align: left;
+	padding: 12px 16px;
+	background: #fafafa;
+	font-size: 14px;
+	color: var(--color-dark);
+	border-bottom: 1px solid #eef1f4;
+}
+
+/* Filas */
+.section-card td {
+	padding: 12px 16px;
+	border-bottom: 1px solid #f1f3f5;
+	font-size: 14px;
+	color: var(--color-gray);
+}
+
+/* Última fila sin borde */
+.section-card tbody tr:last-child td {
+	border-bottom: none;
+}
+
+/* Estados */
+.section-card td .status {
+	padding: 6px 10px;
+	border-radius: 8px;
+	font-weight: 600;
+	font-size: 13px;
+}
+
+.status.devuelto { background: rgba(40,167,69,0.08); color: var(--color-success); }
+.status.incumplido { background: rgba(220,53,69,0.08); color: var(--color-danger); }
+
+/* Responsive: tabla en tarjetas */
+@media (max-width: 720px) {
+	.section-card table, .section-card thead, .section-card tbody, .section-card th, .section-card td, .section-card tr {
+		display: block;
+	}
+	.section-card thead { display: none; }
+	.section-card tr { margin-bottom: 12px; background: var(--color-white); padding: 12px; border-radius: 8px; box-shadow: var(--shadow-sm); }
+	.section-card td { display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: none; }
+	.section-card td::before { content: ''; }
+}

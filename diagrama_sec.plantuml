@@ -1,0 +1,47 @@
+@startuml
+title Diagrama de Secuencia - Préstamo de Libro (Versión Sencilla)
+
+actor Estudiante as EST
+actor Bibliotecario as BIB
+participant "Sistema Biblioteca" as SYS
+database "BD Biblioteca" as DB
+
+== Solicitud de préstamo ==
+
+EST -> BIB: Solicita préstamo de libro\n(entrega carné y libro)
+activate BIB
+
+BIB -> SYS: Registrar solicitud de préstamo\n(código estudiante, libro)
+activate SYS
+
+== Validación de datos ==
+
+SYS -> DB: Consultar datos del estudiante
+activate DB
+DB --> SYS: Datos del estudiante
+deactivate DB
+
+SYS -> DB: Consultar disponibilidad del libro
+activate DB
+DB --> SYS: Libro disponible / no disponible
+deactivate DB
+
+== Decisión ==
+
+alt Libro disponible y estudiante habilitado
+    SYS -> DB: Registrar préstamo\n(guardar registro)
+    activate DB
+    DB --> SYS: Préstamo guardado
+    deactivate DB
+
+    SYS --> BIB: Confirmar préstamo registrado
+    BIB --> EST: Entrega el libro\n+ informa fecha de devolución
+else No se puede realizar el préstamo
+    SYS --> BIB: Mostrar mensaje de error\n(ej: libro no disponible\no estudiante bloqueado)
+    BIB --> EST: Informa motivo del rechazo
+end
+
+deactivate SYS
+deactivate BIB
+
+@enduml

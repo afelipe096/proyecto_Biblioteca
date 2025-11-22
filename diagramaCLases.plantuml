@@ -1,0 +1,193 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam class {
+    BackgroundColor WhiteSmoke
+    BorderColor Black
+    ArrowColor Black
+}
+
+' Clase abstracta Usuario
+abstract class Usuario {
+    - id: int
+    - correoInstitucional: string
+    - contrasena: string
+    - nombre: string
+    - apellido: string
+    - telefono: string
+    - rol: string
+    - fechaRegistro: date
+    - activo: boolean
+    + login(): boolean
+    + recuperarContrasena(): void
+    + actualizarPerfil(): void
+    + validarCredenciales(): boolean
+}
+
+class Estudiante {
+    - codigoEstudiante: string
+    - carrera: string
+    - semestre: int
+    - prestamosActivos: int
+    - multasPendientes: float
+    - bloqueado: boolean
+    + consultarCatalogo(): List<Libro>
+    + realizarReserva(libro: Libro): boolean
+    + consultarHistorial(): List<Prestamo>
+    + pagarMulta(multa: Multa): boolean
+    + verificarDisponibilidad(): boolean
+}
+
+class Bibliotecario {
+    - codigo: string
+    - turno: string
+    - area: string
+    + registrarPrestamo(prestamo: Prestamo): boolean
+    + registrarDevolucion(prestamo: Prestamo): boolean
+    + gestionarCatalogo(libro: Libro): void
+    + generarReportes(): Reporte
+    + gestionarMultas(estudiante: Estudiante): void
+    + reportarLibroDanado(libro: Libro, estudiante: Estudiante): void
+}
+
+class Administrador {
+    - nivel: string
+    + gestionarUsuarios(usuario: Usuario): void
+    + configurarSistema(): void
+    + consultarEstadisticas(): void
+    + gestionarPermisos(): void
+}
+
+class Libro {
+    - id: int
+    - isbn: string
+    - titulo: string
+    - autor: string
+    - editorial: string
+    - genero: string
+    - anioPublicacion: int
+    - cantidadTotal: int
+    - cantidadDisponible: int
+    - ubicacionFisica: string
+    - estadoFisico: string
+    - imagen: string
+    + buscar(criterio: string): List<Libro>
+    + verificarDisponibilidad(): boolean
+    + actualizarCantidad(cantidad: int): void
+    + estaDisponible(): boolean
+    + obtenerDetalles(): void
+}
+
+class Prestamo {
+    - id: int
+    - fechaPrestamo: date
+    - fechaLimiteDevolucion: date
+    - fechaDevolucionReal: date
+    - estado: string
+    - renovado: boolean
+    - cantidadRenovaciones: int
+    - diasRetraso: int
+    + registrar(): boolean
+    + devolver(): boolean
+    + renovar(): boolean
+    + calcularFechaLimite(): date
+    + verificarVencimiento(): boolean
+    + calcularDiasRetraso(): int
+}
+
+class Reserva {
+    - id: int
+    - fechaReserva: date
+    - fechaExpiracion: date
+    - estado: string
+    - posicionListaEspera: int
+    - notificado: boolean
+    + crear(): boolean
+    + cancelar(): void
+    + verificarExpiracion(): boolean
+    + notificarDisponibilidad(): void
+    + moverListaEspera(): void
+}
+
+class Multa {
+    - id: int
+    - monto: float
+    - montoPorDia: float
+    - fechaGeneracion: date
+    - fechaPago: date
+    - estado: string
+    - concepto: string
+    - comprobante: string
+    + calcular(diasRetraso: int): float
+    + registrarPago(): boolean
+    + generarComprobante(): string
+    + obtenerMontoTotal(): float
+}
+
+class Notificacion {
+    - id: int
+    - tipo: string
+    - asunto: string
+    - mensaje: string
+    - fechaEnvio: date
+    - leida: boolean
+    - correoDestino: string
+    + enviarRecordatorio(): void
+    + enviarAvisoMulta(): void
+    + enviarConfirmacionReserva(): void
+    + marcarComoLeida(): void
+}
+
+class Reporte {
+    - id: int
+    - tipoReporte: string
+    - fechaGeneracion: date
+    - formato: string
+    - parametros: string
+    - rutaArchivo: string
+    + generarLibrosMasPrestados(): void
+    + generarEstudiantesMasActivos(): void
+    + generarMultasRecaudadas(): void
+    + generarPrestamosCarrera(): void
+    + exportarPDF(): void
+    + exportarExcel(): void
+}
+
+class LibroDanado {
+    - id: int
+    - fechaReporte: date
+    - tipoIncidente: string
+    - descripcion: string
+    - costoReposicion: float
+    - estado: string
+    - evidencia: string
+    + registrar(): boolean
+    + calcularCostoReposicion(): float
+    + cambiarEstado(estado: string): void
+}
+
+' Relaciones de Herencia
+Usuario <|-- Estudiante
+Usuario <|-- Bibliotecario
+Usuario <|-- Administrador
+
+' Relaciones de Asociación
+Estudiante "1" -- "0..*" Prestamo : realiza >
+Estudiante "1" -- "0..*" Reserva : crea >
+Estudiante "1" -- "0..*" Multa : tiene >
+Estudiante "1" -- "0..*" LibroDanado : responsable >
+
+Bibliotecario "1" -- "0..*" Prestamo : gestiona >
+Bibliotecario "1" -- "0..*" Reporte : genera >
+Bibliotecario "1" -- "0..*" LibroDanado : reporta >
+
+Libro "1" -- "0..*" Prestamo : objeto de >
+Libro "1" -- "0..*" Reserva : reservado en >
+
+Prestamo "1" -- "0..1" Multa : genera >
+Prestamo "1" -- "0..*" Notificacion : dispara >
+
+Reserva "1" -- "0..*" Notificacion : genera >
+
+Administrador "1" -- "0..*" Usuario : administra >
+
+@enduml

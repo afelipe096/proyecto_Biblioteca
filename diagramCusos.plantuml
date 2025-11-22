@@ -1,0 +1,29 @@
+@startuml
+title Diagrama de Casos de Uso - Biblioteca (Básico)
+
+left to right direction
+
+actor Estudiante
+actor Bibliotecario
+
+rectangle "Sistema de Gestión de Biblioteca" {
+    usecase "Iniciar sesión" as UC1
+    usecase "Buscar libro" as UC2
+    usecase "Solicitar préstamo" as UC3
+    usecase "Registrar préstamo" as UC4
+    usecase "Registrar devolución" as UC5
+    usecase "Consultar historial" as UC6
+}
+
+Estudiante --> UC1
+Estudiante --> UC2
+Estudiante --> UC3
+Estudiante --> UC6
+
+Bibliotecario --> UC1
+Bibliotecario --> UC2
+Bibliotecario --> UC4
+Bibliotecario --> UC5
+Bibliotecario --> UC6
+
+@enduml

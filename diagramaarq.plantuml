@@ -1,0 +1,222 @@
+@startuml
+!define RECTANGLE class
+
+skinparam component {
+    BackgroundColor LightBlue
+    BorderColor Black
+    ArrowColor Black
+}
+
+skinparam package {
+    BackgroundColor WhiteSmoke
+    BorderColor Black
+}
+
+title Arquitectura del Sistema de Biblioteca - 3 Capas
+
+' CAPA DE PRESENTACIÓN
+package "CAPA DE PRESENTACIÓN\n(Frontend)" #LightGreen {
+    
+    package "Interfaz Web - React.js" {
+        component [Componente Login] as LOGIN_UI
+        component [Dashboard Estudiante] as DASH_EST
+        component [Dashboard Bibliotecario] as DASH_BIB
+        component [Gestión de Catálogo] as CAT_UI
+        component [Búsqueda Avanzada] as SEARCH_UI
+        component [Préstamos/Devoluciones] as LOAN_UI
+        component [Reservas] as RES_UI
+        component [Multas] as MULTA_UI
+        component [Reportes] as REP_UI
+        component [Notificaciones] as NOT_UI
+    }
+    
+    package "Tecnologías Frontend" {
+        [React.js 18+] as REACT
+        [React Router] as ROUTER
+        [Axios HTTP Client] as AXIOS
+        [TailwindCSS] as TAILWIND
+        [Redux/Context API] as STATE
+    }
+}
+
+' CAPA DE LÓGICA DE NEGOCIO
+package "CAPA DE LÓGICA DE NEGOCIO\n(Backend)" #LightYellow {
+    
+    package "API REST - Spring Boot" {
+        component [AuthController] as AUTH_CTRL
+        component [UserController] as USER_CTRL
+        component [BookController] as BOOK_CTRL
+        component [LoanController] as LOAN_CTRL
+        component [ReservationController] as RES_CTRL
+        component [FineController] as FINE_CTRL
+        component [ReportController] as REP_CTRL
+        component [NotificationController] as NOT_CTRL
+    }
+    
+    package "Servicios de Negocio" {
+        component [AuthService] as AUTH_SRV
+        component [UserService] as USER_SRV
+        component [BookService] as BOOK_SRV
+        component [LoanService] as LOAN_SRV
+        component [ReservationService] as RES_SRV
+        component [FineService] as FINE_SRV
+        component [ReportService] as REP_SRV
+        component [NotificationService] as NOT_SRV
+        component [EmailService] as EMAIL_SRV
+    }
+    
+    package "Utilidades" {
+        component [Security (JWT)] as JWT
+        component [Validator] as VALID
+        component [Exception Handler] as EXC
+        component [Scheduler (Cron)] as CRON
+    }
+    
+    package "Tecnologías Backend" {
+        [Spring Boot 3.x] as SPRING
+        [Spring Security] as SEC
+        [Spring Data JPA] as JPA
+        [Hibernate ORM] as HIBERNATE
+        [JavaMailSender] as MAIL
+    }
+}
+
+' CAPA DE DATOS
+package "CAPA DE DATOS\n(Persistencia)" #LightCoral {
+    
+    package "Repositorios JPA" {
+        component [UserRepository] as USER_REPO
+        component [BookRepository] as BOOK_REPO
+        component [LoanRepository] as LOAN_REPO
+        component [ReservationRepository] as RES_REPO
+        component [FineRepository] as FINE_REPO
+        component [NotificationRepository] as NOT_REPO
+    }
+    
+    package "Entidades JPA" {
+        component [Usuario Entity] as USER_ENT
+        component [Libro Entity] as BOOK_ENT
+        component [Prestamo Entity] as LOAN_ENT
+        component [Reserva Entity] as RES_ENT
+        component [Multa Entity] as FINE_ENT
+        component [Notificacion Entity] as NOT_ENT
+    }
+    
+    database "MySQL 8.0" as DB {
+        folder "Tablas" {
+            [usuarios]
+            [libros]
+            [prestamos]
+            [reservas]
+            [multas]
+            [notificaciones]
+            [reportes_log]
+        }
+    }
+    
+    database "Backup Storage" as BACKUP {
+        [Respaldos Diarios]
+    }
+}
+
+' SERVICIOS EXTERNOS
+cloud "Servicios Externos" {
+    component [SMTP Server\n(Gmail/Outlook)] as SMTP
+    component [File Storage] as STORAGE
+    component [Logging Service\n(Log4j)] as LOG
+}
+
+' ============ RELACIONES CAPA PRESENTACIÓN -> LÓGICA ============
+LOGIN_UI --> AUTH_CTRL : "HTTP/REST API"
+DASH_EST --> USER_CTRL
+DASH_BIB --> USER_CTRL
+CAT_UI --> BOOK_CTRL
+SEARCH_UI --> BOOK_CTRL
+LOAN_UI --> LOAN_CTRL
+RES_UI --> RES_CTRL
+MULTA_UI --> FINE_CTRL
+REP_UI --> REP_CTRL
+NOT_UI --> NOT_CTRL
+
+AXIOS ..> AUTH_CTRL : "JSON/REST"
+
+' ============ RELACIONES CONTROLADORES -> SERVICIOS ============
+AUTH_CTRL --> AUTH_SRV
+USER_CTRL --> USER_SRV
+BOOK_CTRL --> BOOK_SRV
+LOAN_CTRL --> LOAN_SRV
+RES_CTRL --> RES_SRV
+FINE_CTRL --> FINE_SRV
+REP_CTRL --> REP_SRV
+NOT_CTRL --> NOT_SRV
+
+' ============ RELACIONES SERVICIOS -> REPOSITORIOS ============
+AUTH_SRV --> USER_REPO
+USER_SRV --> USER_REPO
+BOOK_SRV --> BOOK_REPO
+LOAN_SRV --> LOAN_REPO
+LOAN_SRV --> FINE_REPO
+RES_SRV --> RES_REPO
+FINE_SRV --> FINE_REPO
+REP_SRV --> LOAN_REPO
+NOT_SRV --> NOT_REPO
+EMAIL_SRV --> NOT_REPO
+
+' ============ RELACIONES REPOSITORIOS -> ENTIDADES ============
+USER_REPO --> USER_ENT
+BOOK_REPO --> BOOK_ENT
+LOAN_REPO --> LOAN_ENT
+RES_REPO --> RES_ENT
+FINE_REPO --> FINE_ENT
+NOT_REPO --> NOT_ENT
+
+' ============ RELACIONES ENTIDADES -> BASE DE DATOS ============
+USER_ENT --> DB
+BOOK_ENT --> DB
+LOAN_ENT --> DB
+RES_ENT --> DB
+FINE_ENT --> DB
+NOT_ENT --> DB
+
+' ============ SERVICIOS EXTERNOS ============
+EMAIL_SRV --> SMTP : "SMTP Protocol"
+REP_SRV --> STORAGE : "PDF/Excel Export"
+CRON --> NOT_SRV : "Scheduled Tasks"
+CRON --> BACKUP : "Daily Backup"
+
+JWT ..> AUTH_CTRL : "Token Validation"
+VALID ..> AUTH_CTRL : "Input Validation"
+EXC ..> AUTH_CTRL : "Error Handling"
+
+' ============ NOTAS ============
+note right of REACT
+  **Puerto:** 3000
+  **Responsive Design**
+  **PWA Ready**
+end note
+
+note right of SPRING
+  **Puerto:** 8080
+  **RESTful API**
+  **Stateless**
+end note
+
+note bottom of DB
+  **Puerto:** 3306
+  **Charset:** UTF8
+  **Engine:** InnoDB
+end note
+
+note top of SMTP
+  **TLS/SSL**
+  **Autenticación OAuth2**
+end note
+
+legend right
+  |= Capa |= Tecnologías Principales |
+  | Presentación | React.js, TailwindCSS, Axios |
+  | Lógica de Negocio | Spring Boot, Spring Security, JWT |
+  | Datos | MySQL, Hibernate, JPA |
+endlegend
+
+@enduml

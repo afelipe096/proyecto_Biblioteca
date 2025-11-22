@@ -1,0 +1,43 @@
+@import url('Dashboard.css');
+
+/* Ajustes específicos para Catálogo */
+.main-content {
+	/* aseguro espaciado consistente cuando se importe sólo este CSS */
+	background: var(--color-light);
+}
+
+.books-grid {
+	gap: 22px;
+}
+
+.book-card {
+	padding: 18px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: stretch;
+	transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.book-card:hover {
+	transform: translateY(-6px);
+	box-shadow: var(--shadow-md);
+}
+
+.book-card img {
+	border-radius: 8px;
+	height: 180px;
+	object-fit: cover;
+}
+
+/* pequeño destaque en el estado */
+.book-status {
+	margin: 10px 0;
+}
+
+/* botón principal compacto */
+.btn-primary-small {
+	padding: 10px;
+	font-weight: 700;
+	letter-spacing: 0.2px;
+}

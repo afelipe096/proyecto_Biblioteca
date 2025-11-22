@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Biblioteca - UMB</title>
+    <link rel="stylesheet" href="css/Dashboard.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="css/Escudo_Universidad_Manuela_Beltrán.png" alt="Logo UMB" class="sidebar-logo">
+            <h3>Biblioteca UMB</h3>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item active">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Inicio</span>
+            </a>
+            <a href="catalogo.html" class="nav-item">
+                <span class="nav-icon">📚</span>
+                <span class="nav-text">Catálogo</span>
+            </a>
+            <a href="mis-prestamos.html" class="nav-item">
+                <span class="nav-icon">📖</span>
+                <span class="nav-text">Mis Préstamos</span>
+                <span class="badge">2</span>
+            </a>
+            <a href="reservas.html" class="nav-item">
+                <span class="nav-icon">🔖</span>
+                <span class="nav-text">Reservas</span>
+            </a>
+            <a href="historial.html" class="nav-item">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Historial</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">JS</div>
+                <div class="user-details">
+                    <p class="user-name">Juan Silva</p>
+                    <p class="user-role">Estudiante</p>
+                </div>
+            </div>
+            <a href="../../controllers/UsuarioController.php?action=logout" class="btn-logout">
+                <span>🚪</span> Salir
+            </a>
+        </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                <h1>Bienvenido, Juan</h1>
+            </div>
+            <div class="header-right">
+                <div class="search-bar">
+                    <input type="search" placeholder="Buscar libros...">
+                    <button>🔍</button>
+                </div>
+                <button class="notification-btn">
+                    🔔
+                    <span class="notification-badge">3</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Contenido del Dashboard -->
+        <div class="dashboard-content">
+            <!-- Tarjetas de Estadísticas -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">📖</div>
+                    <div class="stat-info">
+                        <h3>2</h3>
+                        <p>Préstamos Activos</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✅</div>
+                    <div class="stat-info">
+                        <h3>15</h3>
+                        <p>Libros Leídos</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">🔖</div>
+                    <div class="stat-info">
+                        <h3>1</h3>
+                        <p>Reservas Activas</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">⚠️</div>
+                    <div class="stat-info">
+                        <h3>$0</h3>
+                        <p>Multas Pendientes</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Préstamos Activos -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>Mis Préstamos Activos</h2>
+                    <a href="mis-prestamos.php" class="view-all">Ver todos →</a>
+                </div>
+
+                <div class="prestamos-list">
+                    <div class="prestamo-item">
+                        <img src="css/portada_cien_anos_de_soledad_0.jpg" alt="Libro" class="book-cover">
+                        <div class="prestamo-info">
+                            <h3>Cien Años de Soledad</h3>
+                            <p class="author">Gabriel García Márquez</p>
+                            <div class="prestamo-meta">
+                                <span class="fecha">📅 Vence: 25 Nov 2025</span>
+                                <span class="dias-restantes warning">⏰ 5 días restantes</span>
+                            </div>
+                        </div>
+                        <div class="prestamo-actions">
+                            <button class="btn-secondary">Renovar</button>
+                            <button class="btn-outline">Devolver</button>
+                        </div>
+                    </div>
+
+                    <div class="prestamo-item">
+                        <img src="css/el principito.gif" alt="Libro" class="book-cover">
+                        <div class="prestamo-info">
+                            <h3>El Principito</h3>
+                            <p class="author">Antoine de Saint-Exupéry</p>
+                            <div class="prestamo-meta">
+                                <span class="fecha">📅 Vence: 22 Nov 2025</span>
+                                <span class="dias-restantes danger">⏰ 2 días restantes</span>
+                            </div>
+                        </div>
+                        <div class="prestamo-actions">
+                            <button class="btn-secondary">Renovar</button>
+                            <button class="btn-outline">Devolver</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Libros Recomendados -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>Libros Recomendados para Ti</h2>
+                    <a href="catalogo.php" class="view-all">Explorar catálogo →</a>
+                </div>
+
+                <div class="books-grid">
+                    <div class="book-card">
+                        <img src="css/1984.jpg" alt="Libro">
+                        <div class="book-info">
+                            <h4>1984</h4>
+                            <p class="book-author">George Orwell</p>
+                            <div class="book-status disponible">Disponible</div>
+                        </div>
+                        <button class="btn-primary-small">Reservar</button>
+                    </div>
+
+                    <div class="book-card">
+                        <img src="css/don_quijote.jpg" alt="Libro">
+                        <div class="book-info">
+                            <h4>Don Quijote</h4>
+                            <p class="book-author">Miguel de Cervantes</p>
+                            <div class="book-status disponible">Disponible</div>
+                        </div>
+                        <button class="btn-primary-small">Reservar</button>
+                    </div>
+
+                    <div class="book-card">
+                        <img src="css/Rayuela.jpg" alt="Libro">
+                        <div class="book-info">
+                            <h4>Rayuela</h4>
+                            <p class="book-author">Julio Cortázar</p>
+                            <div class="book-status prestado">Prestado</div>
+                        </div>
+                        <button class="btn-primary-small" disabled>No disponible</button>
+                    </div>
+
+                    <div class="book-card">
+                        <img src="css/cronica de una muerte anunciada.jpg" alt="Libro">
+                        <div class="book-info">
+                            <h4>Crónica de una Muerte Anunciada</h4>
+                            <p class="book-author">Gabriel García Márquez</p>
+                            <div class="book-status disponible">Disponible</div>
+                        </div>
+                        <button class="btn-primary-small">Reservar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notificaciones Recientes -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>Notificaciones Recientes</h2>
+                </div>
+
+                <div class="notifications-list">
+                    <div class="notification-item warning">
+                        <span class="notif-icon">⚠️</span>
+                        <div class="notif-content">
+                            <p><strong>Recordatorio de devolución</strong></p>
+                            <p>El libro "El Principito" debe devolverse en 2 días</p>
+                        </div>
+                        <span class="notif-time">Hace 2 horas</span>
+                    </div>
+
+                    <div class="notification-item success">
+                        <span class="notif-icon">✅</span>
+                        <div class="notif-content">
+                            <p><strong>Reserva disponible</strong></p>
+                            <p>El libro "La Odisea" está listo para recoger</p>
+                        </div>
+                        <span class="notif-time">Hace 1 día</span>
+                    </div>
+
+                    <div class="notification-item info">
+                        <span class="notif-icon">ℹ️</span>
+                        <div class="notif-content">
+                            <p><strong>Nuevo libro disponible</strong></p>
+                            <p>Se agregó "El Aleph" de Jorge Luis Borges al catálogo</p>
+                        </div>
+                        <span class="notif-time">Hace 3 días</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('active');
+        }
+
+        // Cerrar sidebar al hacer clic fuera en móvil
+        document.addEventListener('click', function(e) {
+            const sidebar = document.querySelector('.sidebar');
+            const menuToggle = document.querySelector('.menu-toggle');
+            
+            if (window.innerWidth <= 768 && 
+                !sidebar.contains(e.target) && 
+                !menuToggle.contains(e.target)) {
+                sidebar.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

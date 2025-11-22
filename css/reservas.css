@@ -1,0 +1,49 @@
+    @import url('Dashboard.css');
+
+/* Contenedor de reservas reutiliza .prestamos-list / .prestamo-item */
+.prestamos-list {
+	gap: 12px;
+}
+
+.prestamo-item {
+	background: linear-gradient(180deg, var(--color-white), #fbfbfb);
+	border-radius: 10px;
+	padding: 14px;
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	box-shadow: var(--shadow-sm);
+}
+
+/* Badge y estado de reserva */
+.dias-restantes {
+	font-weight: 600;
+	padding: 6px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+}
+
+.dias-restantes.warning {
+	background: rgba(255, 193, 7, 0.12);
+	color: #856404;
+}
+
+.prestamo-actions .btn-secondary {
+	background: var(--color-accent);
+	color: var(--color-white);
+	border: none;
+}
+
+.prestamo-actions .btn-outline {
+	border-color: rgba(0,0,0,0.08);
+}
+
+/* posición en lista */
+.prestamo-meta .position {
+	background: rgba(0,51,102,0.06);
+	padding: 6px 8px;
+	border-radius: 8px;
+	font-weight: 600;
+	margin-left: 6px;
+	font-size: 12px;
+}

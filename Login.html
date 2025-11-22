@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Biblioteca UMB</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Lado izquierdo - Imagen/Branding -->
+        <div class="auth-left">
+            <div class="branding">
+                <img src="css/Escudo_Universidad_Manuela_Beltrán.png" alt="Logo UMB" class="logo">
+                <h1>Sistema de Gestión Bibliotecaria</h1>
+                <p>Universidad Manuela Beltrán</p>
+            </div>
+            <div class="features">
+                <div class="feature-item">
+                    <span class="icon"></span>
+                    <p>Consulta el catálogo en línea</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon"></span>
+                    <p>Recibe notificaciones automáticas</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon"></span>
+                    <p>Revisa tu historial de préstamos</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lado derecho - Formulario -->
+        <div class="auth-right">
+            <div class="form-container">
+                <h2>Iniciar Sesión</h2>
+                <p class="subtitle">Ingresa con tu correo institucional</p>
+
+                <!-- Mensajes de error/éxito -->
+                <div id="message-container"></div>
+
+                <!-- form sin action/method: solo para navegar localmente -->
+                <form id="login-form">
+                    <!-- Campo de correo -->
+                    <div class="form-group">
+                        <label for="email">Correo Institucional</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon"></span>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                placeholder="ejemplo@umb.edu.co"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Campo de contraseña -->
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon"></span>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                placeholder="••••••••"
+                                required
+                            >
+                            <button type="button" class="toggle-password" onclick="togglePassword()">
+                                
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recordar sesión y recuperar contraseña -->
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" name="remember" id="remember">
+                            <span>Recordar sesión</span>
+                        </label>
+                        <!-- enlace de demo: dirigir al dashboard para mostrar la página sin autenticación -->
+                        <a href="dashboard.html" class="forgot-link">
+                            ¿Olvidaste tu contraseña?
+                        </a>
+                    </div>
+
+                    <!-- Botón de inicio de sesión -->
+                    <button type="submit" class="btn-primary">
+                        Iniciar Sesión
+                    </button>
+                </form>
+
+                <!-- Enlace de registro -->
+                <div class="register-link">
+                    <p>¿No tienes cuenta? <a href="dashboard.html">Regístrate aquí</a></p>
+                </div>
+
+                <!-- Ayuda -->
+                <div class="help-section">
+                    <p class="help-text">¿Necesitas ayuda? Contáctanos:</p>
+                    <p class="help-contact"> (601) 546-2000 |  biblioteca@umb.edu.co</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script mínimo: toggle de contraseña + submit que redirige siempre al dashboard (sin autenticar) -->
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            if (!passwordInput) return;
+            passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+        }
+
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // evitar cualquier envío
+            window.location.href = 'dashboard.html'; // mostrar dashboard sin autenticación
+        });
+    </script>
+</body>
+</html>
